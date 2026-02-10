@@ -1,0 +1,6 @@
+<odoo>
+    <record id="location_fleet_consumption" model="stock.location">
+        <field name="name">Fleet Consumption</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

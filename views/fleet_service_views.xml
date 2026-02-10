@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="fleet_service_form_inherit_parts" model="ir.ui.view">
+    <field name="name">fleet.vehicle.log.services.form.parts.approval</field>
+    <field name="model">fleet.vehicle.log.services</field>
+    <field name="inherit_id" ref="fleet.fleet_vehicle_log_services_view_form"/>
+    <field name="arch" type="xml">
+
+      <!-- =========================
+           HEADER BUTTONS
+           ========================= -->
+      <xpath expr="//header" position="inside">
+
+        <!-- Draft -> To Approve -->
+        <button name="action_submit_for_approval"
+                type="object"
+                string="Submit for Approval"
+                class="btn-primary"
+                modifiers="{'invisible': [('state','!=','draft')]}"/>
+
+        <!-- To Approve -> Approved -->
+        <button name="action_approve"
+                type="object"
+                string="Approve"
+                class="btn-success"
+                modifiers="{'invisible': [('state','!=','to_approve')]}"/>
+
+        <!-- Approved -> Waiting Inventory -->
+        <button name="action_request_inventory_validation"
+                type="object"
+                string="Request Inventory Validation"
+                class="btn-secondary"
+                modifiers="{'invisible': [('state','!=','approved')]}"/>
+
+      </xpath>
+
+      <!-- =========================
+           BODY FIELDS
+           ========================= -->
+      <xpath expr="//sheet" position="inside">
+
+        <separator string="Approval / Inventory"/>
+
+        <group col="2">
+          <field name="approver_user_id"/>
+          <field name="warehouse_id"/>
+
+          <field name="inventory_user_id"/>
+          <field name="picking_id" readonly="1"
+                 modifiers="{'invisible': [('picking_id','=',False)]}"/>
+        </group>
+
+        <separator string="Parts Used"/>
+
+        <field name="part_line_ids" nolabel="1"/>
+
+      </xpath>
+
+    </field>
+  </record>
+
+</odoo>
